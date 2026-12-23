@@ -514,7 +514,10 @@ $('pickPlace').onclick=async()=>{$('maperror').textContent='';$('maphits').repla
  map.invalidateSize();if(pin){pin.remove();pin=null}
  if(place){map.setView([place.lat,place.lng],16);setSpot(place.lat,place.lng,place.name)}};
 $('mapForm').onsubmit=async e=>{e.preventDefault();const q=$('mapq').value.trim(),out=$('maphits');if(!q||!map)return;const my=++mapJob;$('maperror').textContent='';out.textContent='찾는 중…';
- try{const b=map.getBounds(),list=await ask('search',{q,limit:6,viewbox:[b.getWest(),b.getNorth(),b.getEast(),b.getSouth()].join(',')});if(my!==mapJob)return;out.replaceChildren();
+ try{const b=map.getBounds(),box=[b.getWest(),b.getNorth(),b.getEast(),b.getSouth()].join(',');let list=[];const st=q.match(/^(.+[^\s])\s*역$/);
+  /* 지도 자료에는 역 이름이 '춘천'처럼 '역' 없이 들어 있다 */
+  if(st)list=(await ask('search',{q:st[1],layer:'poi',limit:20,viewbox:box})).filter(d=>d.category==='railway'&&d.type==='station').slice(0,6).map(d=>({...d,name:d.name.replace(/역$/,'')+'역'}));
+  if(!list.length)list=await ask('search',{q,limit:6,viewbox:box});if(my!==mapJob)return;out.replaceChildren();
   if(!list.length){$('maperror').textContent='찾은 곳이 없어요. 주소로 검색하거나 지도를 직접 눌러 주세요.';return}
   for(const d of list){const n=shortName(d),b2=el('button');b2.type='button';b2.append(el('strong','',n),el('small','',d.display_name));b2.onclick=()=>{mapJob++;out.replaceChildren();map.setView([d.lat,d.lon],16);setSpot(d.lat,d.lon,n)};out.append(b2)}
  }catch{if(my!==mapJob)return;out.replaceChildren();$('maperror').textContent='지금은 검색이 안 돼요. 지도를 직접 눌러 골라 주세요.'}};
@@ -580,7 +583,7 @@ function arm(){const go=e=>{if(e.target.closest?.('#music,#player'))return;off()
 document.addEventListener('visibilitychange',()=>{if(document.hidden){resume=!audio.paused&&mset.on;audio.pause()}else{if(resume)audio.play().catch(arm);resume=false;checkNew()}});
 mtx('readonly',s=>s.getAll()).then(r=>{songs=r.sort((a,b)=>a.at-b.at)}).catch(()=>{}).finally(()=>{mdraw();if(mset.on)arm()});
 /* ===== 바로바로 업데이트 ===== */
-const VER='2.6';let found='';
+const VER='2.6.1';let found='';
 function applyNew(){const u=new URL(location.href);u.searchParams.set('v',found);location.replace(u)}
 async function checkNew(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();if(!/^\d+(\.\d+)*$/.test(v)||v===VER)return;
   if(v.localeCompare(VER,undefined,{numeric:true})<0)return;found=v;let last=0;try{const k='family-upd-'+v;last=+sessionStorage.getItem(k)||0;if(Date.now()-last<120000)return;
