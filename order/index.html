@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5d31">
+<title>수합 허브</title>
+<meta name="description" content="링크 하나로 주문·참석·설문을 실시간으로 모아요">
+<link rel="stylesheet" href="hub.css">
+<style>
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:20px;padding:16px;text-decoration:none;color:var(--tx);box-shadow:0 2px 10px rgba(20,60,35,.07);min-height:132px}
+.app i{font-style:normal;font-size:34px;line-height:1}
+.app b{font-size:16px;font-weight:900}
+.app span{font-size:12.5px;color:var(--sub);line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.steps div{background:rgba(255,255,255,.13);border-radius:16px;padding:12px;font-size:13px;font-weight:700;line-height:1.35}
+.steps b{display:block;font-size:22px;color:var(--yel)}
+</style>
+</head>
+<body>
+<section class="hub-hero"><div class="wrap">
+  <h1>수합 허브</h1>
+  <p>링크 하나로 주문·참석·설문을 실시간으로 모아요.</p>
+  <div class="steps"><div><b>1</b>앱 고르기</div><div><b>2</b>방 만들고 링크 보내기</div><div><b>3</b>실시간으로 모이는 결과 보기</div></div>
+</div></section>
+<main>
+  <div class="sec">앱</div>
+  <div class="apps" id="apps"><div class="empty">불러오는 중…</div></div>
+  <div class="sec" style="margin-top:18px">최근 방</div>
+  <div class="box" id="recent"></div>
+</main>
+<script src="hub.js"></script>
+<script>
+{
+const {esc}=Hub,$=i=>document.getElementById(i);
+/* apps 폴더의 HTML을 자동으로 찾아요 (GitHub Pages일 때). 안 되면 apps.json 목록을 써요. */
+async function listApps(){
+  const m=location.hostname.match(/^([^.]+)\.github\.io$/),seg=location.pathname.replace(/[^/]*$/,"").split("/").filter(Boolean),repo=seg[0],sub=seg.slice(1).concat("apps").join("/");
+  if(m&&repo){try{const r=await fetch(`https://api.github.com/repos/${m[1]}/${repo}/contents/${sub}`);if(r.ok){const j=await r.json();return j.filter(f=>f.type==="file"&&/\.html$/.test(f.name)&&!f.name.startsWith("_")).map(f=>f.name)}}catch(e){}}
+  try{const r=await fetch("apps.json",{cache:"no-store"});if(r.ok)return (await r.json()).filter(n=>!n.startsWith("_"))}catch(e){}
+  return [];
+}
+async function info(name){try{const t=await (await fetch("apps/"+name,{cache:"no-store"})).text(),d=new DOMParser().parseFromString(t,"text/html");
+  return{name,title:d.title||name,desc:d.querySelector('meta[name=description]')?.content||"",icon:d.querySelector('meta[name=hub-icon]')?.content||"📋",app:(t.match(/app\s*:\s*["']([a-z0-9-]+)["']/)||[])[1]}}catch(e){return{name,title:name,desc:"",icon:"📋"}}}
+(async()=>{
+  const names=await listApps(),A=await Promise.all(names.map(info));
+  $("apps").innerHTML=A.length?A.map(a=>`<a class="app" href="apps/${encodeURIComponent(a.name)}"><i>${esc(a.icon)}</i><b>${esc(a.title)}</b><span>${esc(a.desc)}</span></a>`).join(""):'<div class="empty">apps 폴더에 HTML을 올리면 여기에 나타나요.</div>';
+  const map=Object.fromEntries(A.filter(a=>a.app).map(a=>[a.app,a]));
+  const R=(await Hub.recent()).slice(0,20);
+  $("recent").innerHTML=R.length?R.map(([k,r])=>{const[app,id]=k.split("/"),a=map[app];return `<div class="hub-rl"><a href="${a?"apps/"+encodeURIComponent(a.name):"#"}#r-${esc(id)}">${a?esc(a.icon)+" ":""}${esc(r.title)}<small>${esc(a?a.title:app)} · ${new Date(r.at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})}</small></a></div>`}).join(""):'<div class="empty" style="padding:14px">아직 없어요.</div>';
+})();
+}
+</script>
+</body>
+</html>

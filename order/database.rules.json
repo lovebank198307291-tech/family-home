@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$app": {
+        "$room": {
+          ".read": true,
+          "meta": {
+            ".write": "!data.exists()",
+            ".validate": "newData.hasChildren(['title','pin','app']) && newData.child('title').isString() && newData.child('title').val().length <= 40"
+          },
+          "data": { ".write": true }
+        }
+      }
+    }
+  }
+}
