@@ -295,6 +295,89 @@ body{background:var(--bg);transition:background .3s}
 #covbase{padding:0 20px;border-left:1px solid var(--edge);color:var(--sub)}
 #coverer .main-btn{min-height:54px;border-radius:20px}
 @media(max-width:760px){#coverer{width:100%;border-radius:30px 30px 0 0}.covshow{aspect-ratio:1.57}.chcover{right:12px;top:12px}}
+
+/* ==== v2.8 전체 구성 다듬기 ==== */
+.home{grid-template-columns:minmax(0,1fr) 312px;grid-template-rows:auto auto auto 1fr}
+.stories{grid-column:1/-1;display:flex;gap:16px;overflow-x:auto;padding:18px 20px 14px;scrollbar-width:none}
+.story{flex:none;width:72px;text-align:center;font-size:14px;font-weight:600;line-height:1.3}
+.story>span:last-child{display:block;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story .face{width:64px;height:64px;margin:0 auto;border:3px solid #fff;box-shadow:0 0 0 2.5px var(--point)}
+.story .plus{box-shadow:none;border:2px dashed var(--edge);background:#fff}
+.story:hover>span:last-child{text-decoration:underline;text-underline-offset:3px}
+.home>.composer{grid-column:1;display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px 14px 14px;text-align:left;color:var(--sub)}
+.composer .say{flex:1;padding:11px 16px;border-radius:16px;background:var(--bg)}.composer:hover .say{background:var(--tint);color:var(--deep)}
+.composer>.i{color:var(--point);width:27px;height:27px}
+.home>.aside{grid-column:2;grid-row:3/5;order:0}.home>.feed{grid-column:1}
+body[data-page=home] #add,body[data-page=home] .empty .main-btn{display:none}
+.ddaycard{display:block;width:100%;margin-top:12px;padding:16px 18px;border-radius:20px;background:var(--point);color:#fff;text-align:left;line-height:1.4}
+.ddaycard:hover{background:var(--deep)}.ddaycard b{display:block;font:400 34px/1.15 Jua,sans-serif}.ddaycard strong{display:block;font-size:18px;margin-top:4px}
+.ddaycard+.event{margin-top:6px}
+.memory{background:var(--tint)}.memory .post{margin-top:12px;box-shadow:none}
+.post{padding:22px}.post .photo{width:calc(100% + 44px);margin-inline:-22px}
+/* 달력 */
+.cal{gap:4px}.cal>span{font-weight:600}.cal>span:nth-child(1){color:#c8321f}.cal>span:nth-child(7){color:#2563c9}
+.cal button{width:100%;height:96px;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:6px;border-radius:14px;background:#f7f9fd;text-align:left;overflow:hidden;line-height:1.25}
+.cal button:hover{background:var(--tint)}
+.cal .num{display:grid;place-items:center;width:28px;height:28px;padding:0;border-radius:50%;color:inherit;font-size:16px;font-weight:600}
+.cal .sat{color:#2563c9}
+.cal .today{background:var(--tint)!important;color:inherit}.cal .today.sun{color:#c8321f}.cal .today .num{background:var(--point);color:#fff}
+.cal .has::after{display:none}
+.cal .hol,.cal .ev,.cal .more{padding:2px 6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.cal .hol{padding:0 6px;color:inherit}.cal .ev{border-radius:7px;background:var(--point);color:#fff}.cal .more{padding-block:0;color:var(--sub)}
+/* 앨범 */
+.month+.month,.month+.stack{margin-top:14px}.month-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.month-head h2{font:400 22px/1.35 Jua,sans-serif}.month-head span{color:var(--sub)}
+.grid{grid-template-columns:repeat(4,1fr);grid-auto-flow:dense}.grid.big button:first-child{grid-area:span 2/span 2}
+/* 기록장 */
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.book{position:relative;display:flex;flex-direction:column;align-items:flex-start;height:172px;padding:18px 18px 16px 34px;border-radius:8px 18px 18px 8px;background:linear-gradient(90deg,#0003 0 14px,#fff3 14px 16px,#0000 16px),var(--b);color:#fff;box-shadow:0 4px 14px #1d212726,inset 0 -7px 0 #ffffffd9,inset 0 -8px 0 #0003}
+.book .i{width:34px;height:34px}.book strong{margin-top:auto;font:400 24px/1.2 Jua,sans-serif}.book span{margin-bottom:8px}
+.book[aria-pressed=true]{outline:4px solid var(--b);outline-offset:3px}
+.book:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}
+.columns{columns:2;column-gap:14px}.columns .post{break-inside:avoid;margin-bottom:14px}.columns .post .photo img{max-height:340px}
+/* 가족 구성도 */
+.chart{overflow-x:auto;margin:0 -20px -20px;padding:18px 20px 28px;scrollbar-width:thin}
+.org,.org ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center}
+.org{width:max-content;min-width:100%;gap:28px}
+.org li{position:relative;display:flex;flex-direction:column;align-items:center}
+.org ul{position:relative;padding-top:26px}.org ul::before{content:'';position:absolute;top:0;left:50%;height:26px;border-left:3px solid var(--edge)}
+.org ul>li{padding:26px 8px 0}
+.org ul>li::before,.org ul>li::after{content:'';position:absolute;top:0;width:50%;height:26px;border-top:3px solid var(--edge)}
+.org ul>li::before{right:50%;margin-right:-1.500px}.org ul>li::after{left:50%;margin-left:-1.500px;border-left:3px solid var(--edge)}
+.org ul>li:first-child::before{border:0}.org ul>li:last-child::after{border-top-color:#0000}
+.org ul>li:last-child:not(:first-child)::before{border-right:0}
+.unit{display:flex;align-items:center}.heart{width:26px;text-align:center;color:var(--point);font-size:20px}
+.node{width:122px;padding:14px 8px 12px;border-radius:22px;background:var(--bg);border:2px solid var(--tint);text-align:center;line-height:1.35}
+.node:hover{border-color:var(--point)}.node .face{width:66px;height:66px;margin:0 auto 8px;background:#fff;font-size:24px}
+.node strong{display:block;font-weight:700}.node small{display:block;color:var(--sub);font-size:14px}
+#view>.card+.card{margin-top:14px}
+#member{width:min(400px,calc(100vw - 32px));border-radius:30px;text-align:center;padding:26px 24px}
+#member>.round{position:absolute;right:14px;top:14px}#memname{font:400 28px/1.3 Jua,sans-serif;padding:0 48px}
+.mface{display:block;margin:16px auto 0}.mface .face{width:132px;height:132px;font-size:48px;margin:auto}
+.mrel{margin-top:14px;color:var(--deep);font-weight:700}.mbio{margin-top:6px;white-space:pre-line}
+#member dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0 0;padding:16px 18px;border-radius:18px;background:var(--bg);text-align:left}
+#member dt{color:var(--sub)}#member dd{margin:0;font-weight:600}
+#member .acts{justify-content:center;gap:12px;margin:16px 0 0}#member .acts button{min-height:46px;padding:0 24px;border-radius:14px;background:var(--tint);color:var(--deep);font-size:16px}
+@media(max-width:1000px){.home{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.home>*{grid-column:1!important;grid-row:auto!important}}
+@media(max-width:760px){
+.stories{gap:12px;padding:16px 16px 12px}
+.cal{gap:2px}.cal button{height:58px;padding:4px 2px;align-items:center;gap:1px;border-radius:12px;background:none}
+.cal .hol{max-width:100%;padding:0;font-size:11px;letter-spacing:-.06em}
+.cal .ev{flex:none;width:7px;height:7px;padding:0;border-radius:50%;font-size:0}.cal .more{display:none}
+.month{padding:16px}.grid{grid-template-columns:repeat(3,1fr)}
+.books{gap:10px}.book{height:138px;padding:14px 8px 14px 24px}.book .i{width:28px;height:28px}.book strong{font-size:20px}
+.columns{columns:1}
+.node{width:104px;padding:12px 6px 10px}.node .face{width:58px;height:58px}.org ul>li{padding-inline:5px}.heart{width:20px;font-size:17px}
+#member{width:100%;border-radius:30px 30px 0 0}
+}
+/* 부모에서 내려온 선은 부부 중 자녀 본인에게 */
+.org{--o:74px}
+.org ul>li.couple::before{right:calc(50% + var(--o));width:calc(50% - var(--o))}
+.org ul>li.couple::after{left:calc(50% - var(--o));width:calc(50% + var(--o))}
+.org ul>li.couple:last-child::after{border-top-color:var(--edge);width:9px}
+.org ul>li.couple:only-child::after{width:calc(var(--o) + 3px)}
+@media(max-width:760px){.org{--o:62px}}
+.unit{align-items:stretch}.heart{align-self:center}.org ul::before{margin-left:-1.500px}
 </style></head><body>
 <div class="app">
 <div class="side"><a class="brand" href="#home">우리 가족</a>
@@ -318,7 +401,8 @@ body{background:var(--bg);transition:background .3s}
 <div class="fields">
 <div class="kinds" id="kinds" role="group" aria-label="분류"></div>
 <label id="titleBox"><span></span><input id="ftitle" maxlength="100"></label>
-<label id="parentBox"><span>부모</span><select id="fparent"></select></label>
+<label id="parentBox"><span>부모 (선택)</span><select id="fparent"></select></label>
+<label id="spouseBox"><span>배우자 (선택)</span><select id="fspouse"></select></label>
 <label id="dateBox"><span></span><input type="date" id="fdate"></label>
 <label class="switch" id="repeatBox"><span>매년 반복<small>생일, 기념일처럼 해마다 같은 날에 다시 나와요.</small></span><input type="checkbox" role="switch" id="frepeat"></label>
 <div id="placeBox"><span class="cap" id="pcap">장소 (선택)</span><div class="placebar" role="group" aria-labelledby="pcap"><button type="button" id="pickPlace"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-11.500a7 7 0 0 1 14 0C19 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="pname"></span></button><button type="button" id="noPlace" hidden>지우기</button></div></div>
@@ -346,6 +430,7 @@ body{background:var(--bg);transition:background .3s}
 <p class="error" id="merror" role="alert"></p></div></dialog>
 <div class="newver" id="newver" role="status" hidden><span>새 버전이 나왔어요</span><button id="newgo">지금 적용</button></div>
 <dialog id="finder" aria-labelledby="ftit"><div class="dhead"><h2 id="ftit">검색</h2><button class="round" data-close aria-label="닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><input type="search" id="q" aria-label="검색어" placeholder="이름, 제목, 내용"><div id="hits"></div></dialog>
+<dialog id="member" aria-labelledby="memname"><button type="button" class="round" data-close aria-label="닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2 id="memname"></h2><div id="mbody2"></div></dialog>
 <dialog id="viewer" aria-labelledby="vtitle"><div class="dhead"><h2 id="vtitle"></h2><button class="round" data-close aria-label="닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img id="big" alt=""><p id="vtext"></p><div class="vnav"><button id="prev">이전</button><span id="pos"></span><button id="next">다음</button></div><div class="post-head" id="vacts"></div></dialog>
 <script>
 const $=id=>document.getElementById(id),KEY='family-demo-v2';
@@ -387,9 +472,9 @@ function when(t){if(!t)return'';const iso=localISO(new Date(t));return iso===tod
 function persist(next){localStorage.setItem(KEY,JSON.stringify(next));db=next}
 function toast(text){document.querySelector('.toast')?.remove();const t=el('div','toast',text);t.setAttribute('role','status');document.body.append(t);setTimeout(()=>t.remove(),2500)}
 function acts(row,target){const box=el('div','acts'),name=row.entry.title||'이 기록';
- const e=el('button','','수정');e.setAttribute('aria-label',name+' 수정');e.onclick=()=>{$('viewer').close();openEditor(target||page,row)};
+ const e=el('button','','수정');e.setAttribute('aria-label',name+' 수정');e.onclick=()=>{$('viewer').close();$('member').close();openEditor(target||page,row)};
  const d=el('button','','삭제');d.setAttribute('aria-label',name+' 삭제');d.onclick=()=>{if(busy||!confirm('「'+name+'」을(를) 삭제할까요?'))return;
-  try{persist({...db,[row.key]:db[row.key].filter(x=>x!==row.entry)})}catch{alert('저장 공간에 접근할 수 없어 삭제하지 못했어요.');return}$('viewer').close();render();toast('삭제했어요.')};
+  try{persist({...db,[row.key]:db[row.key].filter(x=>x!==row.entry)})}catch{alert('저장 공간에 접근할 수 없어 삭제하지 못했어요.');return}$('viewer').close();$('member').close();render();toast('삭제했어요.')};
  box.append(e,d);return box}
 function post(row,list){const {entry:e,kind}=row,c=el('article','card post');c.row=row;
  const h=el('div','post-head'),who=el('div','who');if(kind.name==='공지'||kind.name==='편지')c.classList.add(kind.name==='공지'?'pin':'letter');h.append(badge(kind.name,e.sticker),who);who.append(el('strong','',kind.name));
@@ -414,43 +499,72 @@ function banner(v,art,head,text){const s=el('section','banner'),t=el('div');t.ap
 function segment(box,items,value,pick){box.replaceChildren(...items.map(([label,v])=>{const b=el('button','',label);b.type='button';b.setAttribute('aria-pressed',v===value);b.onclick=()=>pick(v);return b}))}
 function chosen(){const ks=PAGES[page].kinds;return ks.find(k=>k.name===filter)}
 const views={
- home(v){const w=el('div','home');w.append($('hero').content.cloneNode(true));drawCover(w.querySelector('.hero'));if([11,0,1].includes(new Date().getMonth())){const sn=el('div','snow');sn.setAttribute('aria-hidden','true');for(let i=0;i<22;i++){const f=el('i');f.style.cssText='left:'+(i*37%100)+'%;--s:'+(3+i%4)+'px;animation-duration:'+(9+i%5*2)+'s;animation-delay:-'+(i*1.7%17)+'s';sn.append(f)}w.querySelector('.hero').append(sn)}w.querySelector('#today').textContent=fmt(today(),{year:'numeric',month:'long',day:'numeric',weekday:'long'});
-  const n=el('section','card next');n.append(el('h2','','다가오는 일정'));const up=upcoming().slice(0,3);
-  if(up.length)n.append(...up.map(r=>eventRow(r)));else n.append(el('p','','예정된 일정이 없어요.'));
-  const s=el('section','stack'),list=rows(PAGES.home.kinds).sort((a,b)=>(b.kind.name==='공지')-(a.kind.name==='공지'));
+ home(v){const w=el('div','home');w.append($('hero').content.cloneNode(true));drawCover(w.querySelector('.hero'));if([11,0,1].includes(new Date().getMonth())){const sn=el('div','snow');sn.setAttribute('aria-hidden','true');for(let i=0;i<22;i++){const f=el('i');f.style.cssText='left:'+(i*37%100)+'%;--s:'+(3+i%4)+'px;animation-duration:'+(9+i%5*2)+'s;animation-delay:-'+(i*1.7%17)+'s';sn.append(f)}w.querySelector('.hero').append(sn)}
+  const hol=holiday(today());w.querySelector('#today').textContent=fmt(today(),{year:'numeric',month:'long',day:'numeric',weekday:'long'})+(hol?', '+hol[0]:'');
+  /* 가족 얼굴 줄 */
+  const st=el('section','card stories');st.setAttribute('aria-label','가족');for(const r of kin()){const b=el('button','story');b.append(faceOf(r.entry),el('span','',r.entry.title||'이름 없음'));b.onclick=()=>openMember(r);st.append(b)}
+  const plus=el('button','story');plus.innerHTML='<span class="face plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>가족 추가</span>';plus.onclick=()=>openEditor('family');st.append(plus);
+  const say=el('button','card composer');say.append(badge('소식'),el('span','say','오늘 무슨 일이 있었나요?'));say.insertAdjacentHTML('beforeend','<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>');say.setAttribute('aria-label','소식 쓰기');say.onclick=()=>openEditor('home');
+  const n=el('section','card next');n.append(el('h2','','다가오는 일정'));const up=upcoming().slice(0,4);
+  if(up.length){const e=up[0].entry,on=nextOn(e),left=Math.round((new Date(on+'T00:00')-new Date(today()+'T00:00'))/864e5),d=el('button','ddaycard');d.append(el('b','',left?'D-'+left:'D-DAY'),el('strong','',(e.sticker?e.sticker+' ':'')+(e.title||'일정')),el('span','',fmt(on,{month:'long',day:'numeric',weekday:'long'})+(e.place?', '+e.place.name:'')));d.onclick=()=>{location.hash='plan'};n.append(d,...up.slice(1).map(r=>eventRow(r)))}
+  else n.append(el('p','','예정된 일정이 없어요.'));
+  const s=el('section','stack feed'),list=rows(PAGES.home.kinds).sort((a,b)=>(b.kind.name==='공지')-(a.kind.name==='공지'));
+  const old=['home','album','book'].flatMap(p=>rows(PAGES[p].kinds)).filter(r=>{const d=dayOf(r.entry);return r.kind.name!=='편지'&&d&&d.slice(5)===today().slice(5)&&d.slice(0,4)<today().slice(0,4)})[0];
+  if(old){const m=el('section','card memory');m.append(el('h2','',(today().slice(0,4)-dayOf(old.entry).slice(0,4))+'년 전 오늘'),post(old,[old]));s.append(m)}
   if(list.length)s.append(...list.map(r=>post(r,list)));else s.append(empty(0,'첫 소식을 남겨 보세요','오늘 있었던 일을 사진과 함께 적어 주세요.'));
   const a=el('section','card shelf');a.append(el('h2','','우리 앨범'));const sh=el('div','covers');
   PAGES.album.kinds.forEach((k,i)=>{const ps=rows([k]).filter(r=>r.entry.photo),b=el('button'),c=el('span','thumb');
    if(ps[0]){const im=el('img');im.src=ps[0].entry.photo;im.alt='';c.append(im)}else c.append($('art'+i).content.firstElementChild.cloneNode(true));
    b.append(c,el('strong','',k.name),el('small','',ps.length+'장'));b.onclick=()=>{history.pushState(null,'','#album');route();filter=k.name;render()};sh.append(b)});a.append(sh);
-  const side=el('div','aside');side.append(n,a);w.append(side,s);v.append(w)},
+  const side=el('div','aside');side.append(n,a);w.append(st,say,side,s);v.append(w)},
  plan(v){const first=upcoming()[0],fon=first&&nextOn(first.entry);banner(v,'plan',first?(fon===today()?'오늘은 '+(first.entry.title||'일정')+' 날이에요':(first.entry.title||'일정')+', '+dday(fon)):'다음 약속을 적어 두세요',first?fmt(fon,{month:'long',day:'numeric',weekday:'long'}):'생일, 모임, 제사를 잊지 않게 모아요.');const s=el('div','stack'),all=rows(PAGES.plan.kinds),now=new Date(),m=new Date(now.getFullYear(),now.getMonth()+shift,1);
   const c=el('section','card'),h=el('div','cal-head');
   const mk=(label,path,step)=>{const b=el('button','round');b.setAttribute('aria-label',label);b.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';b.onclick=()=>{shift+=step;render()};return b};
   h.append(mk('이전 달','m15 5-7 7 7 7',-1),el('h2','',m.getFullYear()+'년 '+(m.getMonth()+1)+'월'),mk('다음 달','m9 5 7 7-7 7',1));
   const g=el('div','cal');for(const d of'일월화수목금토')g.append(el('span','',d));for(let i=0;i<m.getDay();i++)g.append(el('i'));
   const last=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
-  for(let d=1;d<=last;d++){const iso=localISO(new Date(m.getFullYear(),m.getMonth(),d)),hits=all.filter(r=>r.entry.date&&occurs(r.entry,iso)),b=el('button',(new Date(iso+'T00:00').getDay()===0?'sun ':'')+(iso===today()?'today ':'')+(hits.length?'has':''),d);
-   b.setAttribute('aria-label',fmt(iso)+(hits.length?', 일정 '+hits.length+'개':'')+', 일정 추가');b.onclick=()=>{const x=hits.length&&[...document.querySelectorAll('.event')].find(n=>n.row.entry===hits[0].entry);if(x){x.closest('details')?.setAttribute('open','');reveal(x)}else{openEditor('plan');$('fdate').value=iso}};g.append(b)}
+  for(let d=1;d<=last;d++){const iso=localISO(new Date(m.getFullYear(),m.getMonth(),d)),wd=new Date(iso+'T00:00').getDay(),hol=holiday(iso),hits=all.filter(r=>r.entry.date&&occurs(r.entry,iso)),b=el('button',(wd===0||hol?.[1]?'sun ':wd===6?'sat ':'')+(iso===today()?'today ':'')+(hits.length?'has':''));b.append(el('span','num',d));
+   if(hol)b.append(el('span','hol',hol[0]));for(const r of hits.slice(0,2))b.append(el('span','ev',(r.entry.sticker||'')+(r.entry.title||'일정')));if(hits.length>2)b.append(el('span','more','+'+(hits.length-2)));
+   b.setAttribute('aria-label',fmt(iso)+(hol?', '+hol[0]:'')+(hits.length?', 일정 '+hits.map(r=>r.entry.title||'일정').join(', '):', 일정 추가'));b.onclick=()=>{const x=hits.length&&[...document.querySelectorAll('.event')].find(n=>n.row.entry===hits[0].entry);if(x){x.closest('details')?.setAttribute('open','');reveal(x)}else{openEditor('plan');$('fdate').value=iso}};g.append(b)}
   c.append(h,g);s.append(c);
   const u=el('section','card');u.append(el('h2','','다가오는 일정'));const up=upcoming();if(up.length)u.append(...up.map(r=>eventRow(r)));else u.append(el('p','','예정된 일정이 없어요. 달력에서 날짜를 누르면 바로 추가할 수 있어요.'));s.append(u);
   const past=all.filter(r=>!(r.entry.date&&nextOn(r.entry)>=today())).sort((a,b)=>(b.entry.date||'').localeCompare(a.entry.date||''));
   if(past.length){const p=el('details','card');p.append(el('summary','','지난 일정 '+past.length+'개'),...past.map(r=>eventRow(r,true)));s.append(p)}v.append(s)},
- album(v){const list=rows(chosen()?[chosen()]:PAGES.album.kinds),sum=rows(PAGES.album.kinds).filter(r=>r.entry.photo).length;banner(v,1,sum?'사진 '+sum+'장이 모였어요':'사진을 모아 볼까요?','함께한 순간을 나눠 담아요.');bar(v);const pics=list.filter(r=>r.entry.photo),texts=list.filter(r=>!r.entry.photo);
+ album(v){const at=r=>dayOf(r.entry),list=rows(chosen()?[chosen()]:PAGES.album.kinds).sort((a,b)=>at(b).localeCompare(at(a))),sum=rows(PAGES.album.kinds).filter(r=>r.entry.photo).length;banner(v,1,sum?'사진 '+sum+'장이 모였어요':'사진을 모아 볼까요?','함께한 순간을 달마다 모아 봐요.');bar(v);const pics=list.filter(r=>r.entry.photo),texts=list.filter(r=>!r.entry.photo);
   if(!list.length){v.append(empty(1,'첫 사진을 올려 보세요','여러 장을 한꺼번에 고를 수 있어요.'));return}
-  if(pics.length){const g=el('div','grid');for(const r of pics){const b=el('button'),i=el('img');b.row=r;i.src=r.entry.photo;i.alt=r.entry.title||'사진';b.onclick=()=>openPhoto(r,pics);b.append(i);g.append(b)}v.append(g)}
+  const months=new Map();for(const r of pics){const m=at(r).slice(0,7);if(!months.has(m))months.set(m,[]);months.get(m).push(r)}
+  for(const [m,ps] of months){const box=el('section','card month'),h=el('div','month-head');h.append(el('h2','',m?+m.slice(0,4)+'년 '+ +m.slice(5)+'월':'날짜 없는 사진'),el('span','',ps.length+'장'));
+   const g=el('div','grid'+(ps.length>=3?' big':''));for(const r of ps){const b=el('button'),i=el('img');b.row=r;i.src=r.entry.photo;i.alt=r.entry.title||'사진';i.loading='lazy';b.onclick=()=>openPhoto(r,pics);b.append(i);g.append(b)}box.append(h,g);v.append(box)}
   if(texts.length){const s=el('div','stack');s.append(...texts.map(r=>post(r,list)));v.append(s)}},
- book(v){const sum=rows(PAGES.book.kinds).length;banner(v,2,sum?'이야기 '+sum+'편이 있어요':'오래 남길 이야기를 적어요','추억, 편지, 요리법 모음');bar(v);const list=rows(chosen()?[chosen()]:PAGES.book.kinds);if(!list.length){v.append(empty(2,'첫 기록을 남겨 보세요','옛 추억, 미래에게 쓰는 편지, 우리 집 요리법을 모아 둘 수 있어요.'));return}
-  const s=el('div','stack');s.append(...list.map(r=>post(r,list)));v.append(s)},
- family(v){const kind=PAGES.family.kinds[0],members=(db['가계도']||[]).map(entry=>({key:'가계도',kind,entry})),old=(db['가족 소개']||[]).map(entry=>({key:'가족 소개',kind,entry})),sum=members.length+old.length;banner(v,0,sum?'우리 가족 '+sum+'명':'우리 가족을 소개해요','가계도와 소개를 함께 봐요.');
-  if(!members.length&&!old.length){v.append(empty(0,'가족을 추가해 보세요','이름과 사진을 넣을 수 있어요.'));return}
-  const ids=new Set(members.map(r=>r.entry.memberId).filter(Boolean));
-  const person=r=>{const e=r.entry,n=el('div','person');n.row=r;let f;if(e.photo){f=el('button');const i=el('img','face');i.src=e.photo;i.alt='';f.setAttribute('aria-label',(e.title||'가족')+' 사진 보기');f.onclick=()=>openPhoto(r,[...members,...old]);f.append(i)}else f=el('span','face',(e.title||'?').slice(0,1));
-   const t=el('div');t.append(el('strong','',e.title||'이름 없음'));if(detailOf(e))t.append(el('small','',detailOf(e)));if(e.body)t.append(el('p','',e.body));n.append(f,t,acts(r));return n};
-  const seen=new Set();
-  const branch=pid=>{const u=el('ul','tree');for(const r of members){const e=r.entry;if(seen.has(e)||(ids.has(e.parentId)?e.parentId:'')!==pid)continue;seen.add(e);const li=el('li');li.append(person(r));if(e.memberId){const k=branch(e.memberId);if(k.children.length)li.append(k)}u.append(li)}return u};
-  const c=el('section','card');c.append(branch(''));for(const r of old)c.append(person(r));v.append(c)}
+ book(v){const sum=rows(PAGES.book.kinds).length;banner(v,2,sum?'이야기 '+sum+'편이 있어요':'오래 남길 이야기를 적어요','추억, 편지, 요리법 모음');
+  const sh=el('div','books');sh.setAttribute('role','group');sh.setAttribute('aria-label','책 고르기');for(const k of PAGES.book.kinds){const b=el('button','book'),[d,bg,fg]=ICON[k.name];b.style.setProperty('--b',fg);b.style.setProperty('--l',bg);b.setAttribute('aria-pressed',filter===k.name);b.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';b.append(el('strong','',k.name),el('span','',rows([k]).length+'편'));b.onclick=()=>{filter=filter===k.name?'':k.name;render();$('view').querySelector('.book:nth-child('+(PAGES.book.kinds.indexOf(k)+1)+')').focus()};sh.append(b)}v.append(sh);
+  const list=rows(chosen()?[chosen()]:PAGES.book.kinds);if(!list.length){v.append(empty(2,filter?'아직 비어 있어요':'첫 기록을 남겨 보세요','옛 추억, 미래에게 쓰는 편지, 우리 집 요리법을 모아 둘 수 있어요.'));return}
+  const s=el('div','columns');s.append(...list.map(r=>post(r,list)));v.append(s)},
+ family(v){const members=kin().filter(r=>r.key==='가계도'),old=kin().filter(r=>r.key!=='가계도'),sum=members.length+old.length;banner(v,0,sum?'우리 가족 '+sum+'명':'우리 가족을 소개해요','사람을 누르면 소개가 열려요.');
+  if(!sum){v.append(empty(0,'가족을 추가해 보세요','부모와 배우자를 고르면 구성도가 그려져요.'));return}
+  if(members.length){const c=el('section','card'),box=el('div','chart'),seen=new Set(),byId=new Map(members.map(r=>[r.entry.memberId,r]));c.append(el('h2','','가족 구성도'));box.tabIndex=0;box.setAttribute('role','region');box.setAttribute('aria-label','가족 구성도, 옆으로 밀어서 보기');
+   const hasUp=r=>byId.has(r.entry.parentId)&&r.entry.parentId!==r.entry.memberId;
+   const node=r=>{const b=el('button','node');b.row=r;b.append(faceOf(r.entry),el('strong','',r.entry.title||'이름 없음'));if(detailOf(r.entry))b.append(el('small','',detailOf(r.entry)));b.onclick=()=>openMember(r);return b};
+   const unit=r=>{seen.add(r);const li=el('li'),u=el('div','unit'),sp=spouseOf(r,members);u.append(node(r));const pair=[r];if(sp&&!seen.has(sp)){seen.add(sp);pair.push(sp);const h=el('span','heart','♥');h.setAttribute('aria-label','부부');h.setAttribute('role','img');u.append(h,node(sp));li.className='couple'}li.append(u);
+    const kids=members.filter(m=>!seen.has(m)&&pair.some(x=>x.entry.memberId&&x.entry.memberId===m.entry.parentId));if(kids.length){const ul=el('ul');for(const k of kids)if(!seen.has(k))ul.append(unit(k));li.append(ul)}return li};
+   const top=el('ul','org');for(const r of members){const sp=spouseOf(r,members);if(!seen.has(r)&&!hasUp(r)&&!(sp&&hasUp(sp)))top.append(unit(r))}for(const r of members)if(!seen.has(r))top.append(unit(r));
+   box.append(top);c.append(box);v.append(c);box.scrollLeft=(box.scrollWidth-box.clientWidth)/2}
+  if(old.length){const c=el('section','card people');c.append(el('h2','','가족 소개'));for(const r of old){const n=el('div','person'),t=el('div'),b=el('button');n.row=r;b.setAttribute('aria-label',(r.entry.title||'가족')+' 소개 보기');b.append(faceOf(r.entry));b.onclick=()=>openMember(r);t.append(el('strong','',r.entry.title||'이름 없음'));if(detailOf(r.entry))t.append(el('small','',detailOf(r.entry)));if(r.entry.body)t.append(el('p','',r.entry.body));n.append(b,t,acts(r));c.append(n)}v.append(c)}}
 };
+/* 날짜·가족 도우미 */
+const dayOf=e=>e.date||(e.createdAt?localISO(new Date(e.createdAt)):'');
+const kin=()=>['가계도','가족 소개'].flatMap(key=>(db[key]||[]).map(entry=>({key,kind:PAGES.family.kinds[0],entry})));
+const spouseOf=(r,list)=>list.find(m=>m.entry!==r.entry&&m.entry.memberId&&r.entry.memberId&&(r.entry.spouseId===m.entry.memberId||m.entry.spouseId===r.entry.memberId));
+function faceOf(e){if(e.photo){const i=el('img','face');i.src=e.photo;i.alt='';return i}return el('span','face',(e.title||'?').slice(0,1))}
+function openMember(r){const e=r.entry,all=kin().filter(x=>x.key==='가계도'),mom=all.find(x=>x.entry.memberId&&x.entry.memberId===e.parentId),sp=spouseOf(r,all),sib=[e.memberId,sp?.entry.memberId].filter(Boolean),kids=all.filter(x=>sib.includes(x.entry.parentId)),b=$('mbody2');b.replaceChildren();
+ const f=e.photo?el('button'):el('div');f.className='mface';f.append(faceOf(e));if(e.photo){f.setAttribute('aria-label','사진 크게 보기');f.onclick=()=>{$('member').close();openPhoto(r,kin())}}
+ $('memname').textContent=e.title||'이름 없음';b.append(f);if(detailOf(e))b.append(el('p','mrel',detailOf(e)));if(e.body)b.append(el('p','mbio',e.body));
+ const dl=el('dl');for(const [k,x] of [['부모',[mom,mom&&spouseOf(mom,all)]],['배우자',[sp]],['자녀',kids]]){const names=x.filter(Boolean).map(y=>y.entry.title||'이름 없음');if(names.length)dl.append(el('dt','',k),el('dd','',names.join(', ')))}if(dl.children.length)b.append(dl);b.append(acts(r,'family'));$('member').showModal()}
+const FIXED={'01-01':'새해 첫날','03-01':'삼일절','05-05':'어린이날','05-08':'어버이날','06-06':'현충일','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'};
+let lunarFmt=null;try{lunarFmt=new Intl.DateTimeFormat('en-US-u-ca-dangi',{month:'numeric',day:'numeric'});if(lunarFmt.resolvedOptions().calendar!=='dangi')lunarFmt=null}catch{}
+const lunar=d=>{const p=lunarFmt.formatToParts(d),g=t=>p.find(x=>x.type===t)?.value;return g('month')+'-'+g('day')};
+/* [이름, 쉬는 날 여부] */
+function holiday(iso){const f=FIXED[iso.slice(5)];if(f)return[f,f!=='어버이날'];if(!lunarFmt)return null;const d=new Date(iso+'T12:00'),l=lunar(d);if(l==='1-1')return['설날',true];if(l==='4-8')return['부처님오신날',true];if(l==='8-15')return['추석',true];if(l==='1-2')return['설 연휴',true];if(l==='8-14'||l==='8-16')return['추석 연휴',true];const n=new Date(d);n.setDate(n.getDate()+1);return lunar(n)==='1-1'?['설 연휴',true]:null}
 function bar(v){const s=el('div','seg');s.setAttribute('role','group');s.setAttribute('aria-label','분류 보기');segment(s,[['전체',''],...PAGES[page].kinds.map(k=>[k.name,k.name])],filter,x=>{filter=x;render()});v.append(s)}
 function render(){const p=PAGES[page];document.body.dataset.page=page;$('title').textContent=p.title;$('add').lastElementChild.textContent=p.add;$('add').setAttribute('aria-label',p.add);const all=n=>rows(PAGES[n].kinds),pics=Object.keys(PAGES).flatMap(all).filter(r=>r.entry.photo).length;$('sum').textContent='소식 '+all('home').length+'개, 사진 '+pics+'장, 기록 '+all('book').length+'편을 모았어요.';$('view').replaceChildren();views[page]($('view'));
  for(const a of document.querySelectorAll('.tabs a'))a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
@@ -465,14 +579,15 @@ let edit=null,epage='home',ekind=null,urls=[];
 function clearPreviews(){urls.forEach(URL.revokeObjectURL);urls=[];$('previews').replaceChildren()}
 function field(id,label){$(id+'Box').hidden=!label;if(label)$(id+'Box').querySelector('span').textContent=label}
 function setKind(k){ekind=k;const ks=PAGES[epage].kinds;$('kinds').hidden=ks.length<2;segment($('kinds'),ks.map(x=>[x.name,x]),k,setKind);[...$('kinds').children].forEach((b,i)=>b.prepend(badge(ks[i].name)));$('eicon').replaceWith(Object.assign(badge(k.name),{id:'eicon'}));const hold=HOLD[k.name]||['예: 바닷가에서','사진에 얽힌 이야기를 적어 주세요.'];$('ftitle').placeholder=hold[0];$('fbody').placeholder=hold[1];
- field('title',k.title);field('date',k.date);field('detail',k.detail);field('body',k.body);$('repeatBox').hidden=$('placeBox').hidden=k.name!=='일정';$('parentBox').hidden=!k.parent}
+ field('title',k.title);field('date',k.date);field('detail',k.detail);field('body',k.body);$('repeatBox').hidden=$('placeBox').hidden=k.name!=='일정';$('parentBox').hidden=$('spouseBox').hidden=!k.parent}
 function openEditor(p,row){if(busy)return;epage=p;edit=row||null;const conf=PAGES[p],e=row?.entry||{};$('form').reset();clearPreviews();$('error').textContent='';
  $('etitle').textContent=row?'수정하기':conf.add;$('ehint').textContent=HINT[p];sticker=e.sticker||'';drawStickers();$('stickerBox').hidden=!!conf.photos||p==='family';(conf.photos?$('kinds'):$('bodyBox')).after($('photoBox'));$('photo').multiple=!!conf.photos&&!row;
  $('photoText').textContent=e.photo?'눌러서 사진 바꾸기':conf.photos?'눌러서 사진 고르기 (여러 장 가능)':'사진 넣기 (선택)';
  setKind(row?.kind||conf.kinds.find(k=>k.name===filter)||conf.kinds[0]);
  $('ftitle').value=e.title||'';$('fbody').value=e.body||'';$('fdetail').value=detailOf(e);$('frepeat').checked=e.repeat!==false;place=e.place||null;drawPlace();$('fdate').value=e.date||(p==='plan'&&!row?today():'');
  if(p==='family'){const block=new Set(),ms=db['가계도']||[];(function ex(id){if(!id||block.has(id))return;block.add(id);ms.forEach(m=>m.parentId===id&&ex(m.memberId))})(e.memberId);
-  $('fparent').replaceChildren(new Option('선택 안 함',''),...ms.filter(m=>m.memberId&&!block.has(m.memberId)).map(m=>new Option(m.title,m.memberId)));$('fparent').value=e.parentId||'';if($('fparent').selectedIndex<0)$('fparent').value=''}
+  $('fparent').replaceChildren(new Option('선택 안 함',''),...ms.filter(m=>m.memberId&&!block.has(m.memberId)).map(m=>new Option(m.title,m.memberId)));$('fparent').value=e.parentId||'';if($('fparent').selectedIndex<0)$('fparent').value='';
+  const sp=row&&spouseOf(row,kin());$('fspouse').replaceChildren(new Option('선택 안 함',''),...ms.filter(m=>m.memberId&&m.memberId!==e.memberId).map(m=>new Option(m.title,m.memberId)));$('fspouse').value=sp?.entry.memberId||''}
  if(e.photo){const i=el('img');i.src=e.photo;i.alt='지금 사진';$('previews').append(i)}
  $('editor').showModal();$('form').querySelector('.fields').scrollTop=0;if(!conf.photos&&!row&&matchMedia('(hover:hover)').matches)$('ftitle').focus()}
 $('form').oninput=()=>{$('error').textContent=''};
@@ -486,13 +601,15 @@ $('form').onsubmit=async ev=>{ev.preventDefault();if(busy)return;const old=edit?
  if(k.must==='date'){if(!v.title)return fail('일정 이름을 입력해 주세요.',$('ftitle'));if(!v.date)return fail('날짜를 골라 주세요.',$('fdate'))}
  if(PAGES[epage].photos&&!old&&!files.length&&!v.title&&!v.body)return fail('사진을 골라 주세요.',$('photo'));
  if(!v.title&&!v.body&&!v.detail&&!files.length&&!v.photo)return fail('내용을 입력해 주세요.',$('fbody'));
- if(k.parent){v.memberId=old?.memberId||crypto.randomUUID();v.parentId=$('fparent').value}
+ if(k.parent){v.memberId=old?.memberId||crypto.randomUUID();v.parentId=$('fparent').value;v.spouseId=$('fspouse').value;if(v.parentId&&v.parentId===v.spouseId)return fail('부모와 배우자는 다른 사람으로 골라 주세요.',$('fspouse'))}
  busy=true;$('save').disabled=true;$('save').textContent='저장 중…';
  try{const made=[];if(files.length)for(const f of files)made.push({...v,photo:await shrink(f)});else made.push(v);
   /* 분류를 바꾸지 않은 수정은 원래 칸에 그대로 둔다. 예전 가족 소개는 수정하면 가계도로 합친다 */
   const to=old&&k.read.includes(edit.key)&&!k.parent?edit.key:k.save,next={...db};
   if(old&&to===edit.key)next[to]=db[to].map(x=>x===old?made[0]:x);
   else{if(old)next[edit.key]=db[edit.key].filter(x=>x!==old);next[to]=[...made,...(next[to]||[])]}
+  /* 부부는 서로 한 사람씩만 이어지게 정리 */
+  if(k.parent){const me=made[0];next['가계도']=next['가계도'].map(x=>x===me||!x.spouseId||(x.spouseId!==me.memberId&&x.spouseId!==me.spouseId)?x:{...x,spouseId:''})}
   persist(next);clearPreviews();$('editor').close();render();toast(made.length>1?'사진 '+made.length+'장을 올렸어요.':'저장했어요.')
  }catch(e){fail(e.name==='QuotaExceededError'?'저장 공간이 부족해요. 사진 수를 줄이거나 오래된 사진을 지워 주세요.':'저장하지 못했어요. JPG나 PNG 사진인지 확인해 주세요.')}
  finally{busy=false;$('save').disabled=false;$('save').textContent='저장'}}
@@ -618,7 +735,7 @@ function arm(){const go=e=>{if(e.target.closest?.('#music,#player'))return;off()
 document.addEventListener('visibilitychange',()=>{if(document.hidden){resume=!audio.paused&&mset.on;audio.pause()}else{if(resume)audio.play().catch(arm);resume=false;checkNew()}});
 mtx('readonly',s=>s.getAll()).then(r=>{songs=r.sort((a,b)=>a.at-b.at)}).catch(()=>{}).finally(()=>{mdraw();if(mset.on)arm()});
 /* ===== 바로바로 업데이트 ===== */
-const VER='2.7';let found='';
+const VER='2.8';let found='';
 function applyNew(){const u=new URL(location.href);u.searchParams.set('v',found);location.replace(u)}
 async function checkNew(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();if(!/^\d+(\.\d+)*$/.test(v)||v===VER)return;
   if(v.localeCompare(VER,undefined,{numeric:true})<0)return;found=v;let last=0;try{const k='family-upd-'+v;last=+sessionStorage.getItem(k)||0;if(Date.now()-last<120000)return;
